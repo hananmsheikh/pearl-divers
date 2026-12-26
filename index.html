@@ -64,6 +64,7 @@ main{max-width:1240px;margin:auto;padding:0 max(16px,3vw) 32px}
 .home{text-align:center}
 .home h1{font-size:clamp(40px,7.4vw,76px);font-weight:800;line-height:1.1;text-shadow:0 3px 0 #fff}
 .home>p{font-size:clamp(17px,2.2vw,22px);font-weight:700;color:var(--soft)}
+.home .by{color:var(--ink);font-weight:800}
 .set{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px auto 6px}
 .seg{display:flex;background:var(--pearl);border-radius:22px;padding:5px;box-shadow:0 5px 0 #a9d6df}
 .seg button{min-height:46px;padding:2px 18px;border-radius:17px;font-weight:800;font-size:17px}
@@ -312,7 +313,7 @@ function hud(){const h=$('#hud'),pl=V.s!='home';
  `<span class="g"></span><button class="ic" data-a="mute" aria-label="الصوت" aria-pressed="${!S.mute}">${ic(S.mute?'mut':'snd')}</button>`}
 function go(s,o={}){Object.assign(V,{s},o);document.body.dataset.scene=s=='play'||s=='end'?'deep':'top';if(synth)try{synth.cancel()}catch{}draw();scrollTo(0,0)}
 function draw(){hud();({home,isle:isleV,play,end,cert})[V.s]()}
-function home(){const n=all();app.innerHTML=`<section class="home"><h1>صائدات اللؤلؤ</h1><p>مراجعة رياضيات الصف الثاني الابتدائي</p>
+function home(){const n=all();app.innerHTML=`<section class="home"><h1>صائدات اللؤلؤ</h1><p>مراجعة رياضيات الصف الثاني الابتدائي</p><p class="by">إعداد: المعلمة جميلة محمد</p>
 <div class="set"><div class="seg" role="group" aria-label="طريقة اللعب"><button data-a="mode" data-v="solo" aria-pressed="${S.mode=='solo'}">غوّاصة واحدة</button><button data-a="mode" data-v="team" aria-pressed="${S.mode=='team'}">فريقان</button></div>${S.mode=='solo'?`<input id="nm" maxlength="24" placeholder="اكتبي اسمكِ" aria-label="اسمكِ" autocomplete="off" value="${esc(S.name)}">`:''}</div>
 <div class="isles">${M.map((m,i)=>`<button class="isl" data-a="isle" data-v="${i}">${isle(i)}<div><h2>${m.name}</h2><div class="bar"><i style="width:${got(i)/size(i)*100}%"></i></div><span>${ar(got(i))} من ${ar(size(i))} لؤلؤة</span></div></button>`).join('')}</div>
 <div class="foot"><div class="big">${oyster(n>0)}<span>جمعتِ ${ar(n)} من ${ar(TOT)} لآلئ</span></div>${n==TOT?'<button class="b" data-a="cert">شهادة التميّز</button>':''}${n?`<button class="b wh" data-a="reset">${R.sure?'اضغطي مرة ثانية للتأكيد':'لعبة جديدة'}</button>`:''}</div></section>`}
